@@ -80,7 +80,7 @@ echo "Log file:  ${LOGFILE}"
 echo "=============================================================="
 
 # python src/setup_scripts/download_data.py \
-python src/setup_scripts/download_data_2000_2022.py \
+python src/setup_scripts/download_data_2000_2023.py \
     --dataset "${DATASET}"
 
 EXIT_CODE=$?

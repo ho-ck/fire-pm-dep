@@ -1,5 +1,5 @@
 # Fit INLA model for a cross-validation fold
-# - Hold out 2 years of data, fit to rest
+# - Hold out 3 years of data, fit to rest
 # - Write out OOS predictions
 # Usage:
 #   Rscript pred_fold.R

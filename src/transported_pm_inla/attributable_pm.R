@@ -32,6 +32,32 @@ get_transformed_emis_coefs <- function(model, emis_data) {
     emis_coef
 }
 
+get_transformed_inla_coefs <- function(model, data) {
+    # Returns a data.frame of regression coefs on INLA model terms,
+    # transformed into the original units of the data (bc data were
+    # scaled prior to INLA)
+
+    # Get model coefs and CrIs
+    coefs <- posterior_summary_fixed(model)
+        
+    # Back-transform betas (because predictors were standardised)
+    coefs <- coefs %>% 
+        rowwise() %>% 
+        mutate(
+            # SD of the corresponding original predictor
+            sd_orig = sd(data[[term]], na.rm = TRUE),
+            
+            # Back-transform the estimate and CIs (divide by sd)
+            estimate = estimate / sd_orig,
+            conf.low = conf.low / sd_orig,
+            conf.high = conf.high / sd_orig
+        ) %>% 
+        ungroup() %>% 
+        select(-sd_orig) # drop the helper column
+    
+    coefs
+}
+
 attr_pm_frac_by_band <- function(emis_coef, emis_data, outcome = "fire_PM25") {
     # Use fitted regression coefficients to estimate:
     # - 1. Attributable fire PM2.5 for each band (coef_band * Emis_band)

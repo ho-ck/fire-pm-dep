@@ -3,7 +3,7 @@
 #SBATCH --account=no-project
 #SBATCH --partition=standard
 #SBATCH --qos=high
-#SBATCH --array=1-7
+#SBATCH --array=1 #1-7
 #SBATCH --time=48:00:00
 #SBATCH --cpus-per-task=96  # 48 if 12 threads_per_chain
 #SBATCH --mem=256G #512G
@@ -43,11 +43,14 @@ CONFIGS=(
   # configs/bhm_fit_ppca_hu_12kiter_24threads_transported_scaley_cfg.yaml
 
   # Update 10/08: Hu fire PM data but just for 2000-2017 (no imputation)
-  configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_cfg.yaml
-  configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_local_cfg.yaml
-  configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_local_scaley_cfg.yaml
-  configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_transported_cfg.yaml
-  configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_transported_scaley_cfg.yaml
+  # configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_cfg.yaml
+  # configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_local_cfg.yaml
+  # configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_local_scaley_cfg.yaml
+  # configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_transported_cfg.yaml
+  # configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_transported_scaley_cfg.yaml
+
+  # Update 20/11/2026: all-source PM2.5 as outcome
+  configs/bhm_fit_ppca_all_source_15kiter_24threads_cfg.yaml
   
   # 20/07: not using the below in paper
   # "configs/bhm_fit_svd_cfg.yaml"
