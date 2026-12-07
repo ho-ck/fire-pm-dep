@@ -17,44 +17,13 @@ conda activate ppca
 cd "/home/users/cho00/fire-pm-dep"
 
 CONFIGS=(
-  # "configs/bhm_fit_ppca_15kiter_24threads_cfg.yaml"
-  # "configs/bhm_fit_ppca_15kiter_24threads_scaley_cfg.yaml"
-  # "configs/bhm_fit_ppca_15kiter_24threads_pca2vars_cfg.yaml"
-  # "configs/bhm_fit_ppca_15kiter_24threads_local_cfg.yaml"
-  # "configs/bhm_fit_ppca_15kiter_24threads_local_scaley_cfg.yaml"
-  # "configs/bhm_fit_ppca_15kiter_24threads_transported_cfg.yaml"
-  # "configs/bhm_fit_ppca_15kiter_24threads_transported_scaley_cfg.yaml"
-  
-  # configs/bhm_fit_ppca_15kiter_24threads_pca2vars_local_scaley_cfg.yaml
-  # configs/bhm_fit_ppca_15kiter_24threads_pca2vars_transported_scaley_cfg.yaml
-
-  # Update 29/07: run deprivation associations for Hu data 2000-2022
-  # configs/bhm_fit_ppca_hu_15kiter_24threads_cfg.yaml
-  # configs/bhm_fit_ppca_hu_15kiter_24threads_local_scaley_cfg.yaml
-  # configs/bhm_fit_ppca_hu_15kiter_24threads_transported_scaley_cfg.yaml
-  # configs/bhm_fit_ppca_hu_15kiter_24threads_local_cfg.yaml
-  # configs/bhm_fit_ppca_hu_15kiter_24threads_transported_cfg.yaml
-
-  # # Update 30/07: as above, but 12000 iters
-  # configs/bhm_fit_ppca_hu_12kiter_24threads_cfg.yaml
-  # configs/bhm_fit_ppca_hu_12kiter_24threads_local_cfg.yaml
-  # configs/bhm_fit_ppca_hu_12kiter_24threads_local_scaley_cfg.yaml
-  # configs/bhm_fit_ppca_hu_12kiter_24threads_transported_cfg.yaml
-  # configs/bhm_fit_ppca_hu_12kiter_24threads_transported_scaley_cfg.yaml
-
-  # Update 10/08: Hu fire PM data but just for 2000-2017 (no imputation)
-  # configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_cfg.yaml
-  # configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_local_cfg.yaml
-  # configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_local_scaley_cfg.yaml
-  # configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_transported_cfg.yaml
-  # configs/bhm_fit_ppca_hu_2000_2017_15kiter_24threads_transported_scaley_cfg.yaml
+  # Run deprivation associations for Hu data 2000-2022
+  configs/bhm_fit_ppca_hu_15kiter_24threads_cfg.yaml
+  configs/bhm_fit_ppca_hu_15kiter_24threads_local_cfg.yaml
+  configs/bhm_fit_ppca_hu_15kiter_24threads_transported_cfg.yaml
 
   # Update 20/11/2026: all-source PM2.5 as outcome
   configs/bhm_fit_ppca_all_source_15kiter_24threads_cfg.yaml
-  
-  # 20/07: not using the below in paper
-  # "configs/bhm_fit_svd_cfg.yaml"
-  # "configs/bhm_fit_ppca_15kiter_24threads_no_country_year_slope_cfg.yaml"
 )
 
 # Select config for this array task

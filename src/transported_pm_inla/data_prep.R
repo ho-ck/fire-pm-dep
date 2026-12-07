@@ -31,24 +31,6 @@ load_data_and_wrangle <- function(filepath, years_sel = 2000:2017) {
         fill = TRUE
     )
 
-    # # --- Restrict to Xu spatial grid ----------------------------------------
-    # # Xu drops ocean/nodata cells (e.g. Western Sahara); Hu is complete.
-    # # For consistency with the adjacency matrix (built on the Xu grid),
-    # # filter all years to only lon/lat pairs that appear in the Xu data.
-    # xu_grid <- data %>%
-    #     filter(!is.na(fire_PM25)) %>%   # fire_PM25 is NA for 2020+ where Xu doesn't exist  #nolint
-    #     distinct(lon, lat)
-
-    # print(paste("Xu grid cells:", nrow(xu_grid)))
-    # print(paste("Total rows before filtering:", nrow(data)))
-    # data <- data |> semi_join(xu_grid, by = c("lon", "lat"))
-    # print(paste("Total rows after filtering to Xu grid:", nrow(data)))
-
-    # # --- Create grid IDs ----------------------------------------------------
-    # data <- data %>%
-    #     group_by(lon, lat) %>%
-    #     mutate(grid_id = cur_group_id()) %>%
-    #     ungroup()
 
     # --- Restrict to Xu spatial grid ---------------------------------------
     # Xu drops ocean/nodata cells (e.g. Western Sahara); Hu is complete.

@@ -126,23 +126,3 @@ project_indicators <- function(df, projections) {
 
     df
 }
-
-# --- Helper: do PCA -----------------------------------------------------------
-# Computes PCA and returns both PCA object and augmented df
-DEPRECEATED__compute_pca <- function(df, se_indicators) {
-    df_clean <- df[complete.cases(df[, se_indicators]), ]
-    
-    pca <- stats::prcomp(
-        formula = as.formula(
-            paste("~", paste(se_indicators, collapse = " + "))
-        ),
-        data   = df_clean,
-        scale  = TRUE,
-        center = TRUE,
-        retx   = TRUE
-    )
-    
-    df_aug <- bind_cols(df_clean, as.data.frame(pca$x))
-    
-    list(data = df_aug, pca = pca)
-}
