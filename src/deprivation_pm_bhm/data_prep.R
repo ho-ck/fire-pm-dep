@@ -115,11 +115,14 @@ project_indicators <- function(df, projections) {
     # Centred year needed for lmer trend term
     df <- df |> mutate(year_c = year - mean(year))
 
-    for (var in names(projections)) {
-        max_year <- projections[[var]]
-        print(paste("Projecting", var, "forward from", max_year))
-        df <- forecast_indicator_lmer(df, var, max_year)
-    }
+    suppressWarnings(
+        for (var in names(projections)) {
+            max_year <- projections[[var]]
+            print(paste("Projecting", var, "forward from", max_year))
+            df <- forecast_indicator_lmer(df, var, max_year)
+        }
+    )
+    
 
     df
 }

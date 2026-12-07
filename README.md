@@ -23,6 +23,4 @@ Analysis scripts/notebooks:
 11. `paper_results/`                # directory containing notebooks with all results in the paper: inline numeric results and figures/tables. Results are saved to dir `paper_results/figures` and `paper_results/tables`
 
 
-**Chris note 17/08: maybe to generate CSV of INLA regression coefficients and country-specific deprivation coefficients from BHM**
-
 **Chris note 18/08: to remove `outputs/` from `main` as it is not being used anymore, and to remove config files for models not included in the paper**
