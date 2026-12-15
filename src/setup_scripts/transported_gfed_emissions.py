@@ -1,13 +1,13 @@
 """
 Python script to compute sums of wind alignment-weighted neighbouring fire
-emissions for African receptor grid cells (2000-2019 monthly). Source grid
+emissions for African receptor grid cells (2000-2023 monthly). Source grid
 cells are not restricted to Africa, so transported emissions from nearby
 non-African cells can contribute to African receptors. Saves annual output CSV
 files (each annual file containing all months 0-11).
 
 Emissions are calculated for several 'bands' of surrounding grids (sources):
 20-50km, 50-100km, 100-200km, 200-350km, 350-500km, 500-750km, 750-1000km,
-1000-1500km, 1500-2000, 2000-3000km, 3000-5000km.
+1000-1500km, 1500-2000.
 
 Also option to sum transported emissions by region/country, so can decompose 
 into pollution components originating from each source region*
@@ -46,7 +46,6 @@ NAT_BOUNDS_PATH = os.path.join(DATA_PATH, "nat_boundaries/WB_countries_Admin0_10
 SOURCE_GROUPS = "region"
 
 # Transported emissions bands (km)
-# THRESHOLDS = [50, 100, 200, 350, 500, 750, 1000, 1500, 2000, 3000, 5000]
 THRESHOLDS = [50, 100, 200, 350, 500, 750, 1000, 1500, 2000]
 
 # Lower bounds for each band (20km  for the first one [half a grid cell diagonal])
