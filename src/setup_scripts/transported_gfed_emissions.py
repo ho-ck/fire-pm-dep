@@ -171,7 +171,7 @@ def sum_wind_weighted_emissions(
     # Loop through bands
     for band_idx, (upper, (flat_i, flat_j)) in enumerate(band_pairs.items()):
         if len(flat_j) == 0:
-            # leave band_emissions as np.nan for receptor i with no sources j in band b
+            # leave band_emissions as zero for receptor i with no sources j in band b
             continue
 
         # Displacement vectors (source -> receptor)
